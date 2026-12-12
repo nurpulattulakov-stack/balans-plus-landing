@@ -1,0 +1,14 @@
+# Maxfiy fayllar
+.env
+.env.local
+.env.*.local
+
+# Paketlar va build
+node_modules/
+dist/
+build/
+
+# Tizim va muharrir fayllari
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balans Plus — Kichik biznes va YaTT uchun buxgalteriya xizmati</title>
+  <style>
+    :root {
+      --navy-950: #0a1d33;
+      --navy-900: #0f2a4a;
+      --navy-800: #163a63;
+      --navy-700: #214e80;
+      --green-600: #059669;
+      --green-500: #10b981;
+      --green-100: #d1fae5;
+      --green-50: #ecfdf5;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 42, 74, 0.06);
+      --shadow-md: 0 12px 32px rgba(15, 42, 74, 0.1);
+      --shadow-lg: 0 20px 48px rgba(10, 29, 51, 0.22);
+      --max-w: 1120px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(16, 185, 129, 0.45);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--green-500);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--green-600);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.34);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 0.92rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(15, 42, 74, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-500), var(--green-600));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 22px;
+      height: 22px;
+      color: #ffffff;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-100);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: #ffffff;
+      padding: 84px 0 92px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0) 70%);
+      top: -140px;
+      right: -120px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--green-500);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #6ee7b7;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .hero-checklist {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.96rem;
+    }
+
+    .check-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-badge svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-alt {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--green-600);
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background-color: var(--green-50);
+      color: var(--green-600);
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+
+    .service-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--navy-900);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: color 0.2s ease, gap 0.2s ease;
+    }
+
+    .service-link:hover {
+      color: var(--green-600);
+      gap: 10px;
+    }
+
+    .service-link svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Why us */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .benefit-card {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 26px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .benefit-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--navy-900);
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.1rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .benefit-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Form section */
+    .form-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .form-info h2 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      margin: 10px 0 14px;
+    }
+
+    .form-info p {
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      font-size: 1.02rem;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--green-100);
+      color: var(--green-600);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .form-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 7px;
+    }
+
+    .req {
+      color: var(--green-600);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      font-size: 0.98rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--green-500);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 104px;
+    }
+
+    .field-error {
+      display: none;
+      color: var(--error);
+      font-size: 0.84rem;
+      margin-top: 5px;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .form-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      background-color: var(--green-50);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #065f46;
+    }
+
+    .form-success.visible {
+      display: block;
+    }
+
+    .form-alert-error {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--error-bg);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      color: var(--error);
+      font-size: 0.92rem;
+    }
+
+    .form-alert-error.visible {
+      display: block;
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .form-success strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .form-success p {
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--navy-950);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 44px 0 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-desc {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.8);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #6ee7b7;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .form-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 64px 0 72px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background-color: var(--navy-900);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 18px 20px 22px;
+        display: none;
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .nav .btn {
+        width: 100%;
+      }
+
+      .section {
+        padding: 62px 0;
+      }
+
+      .form-card {
+        padding: 24px 20px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Balans Plus bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16"></path>
+            <path d="M7 15v-4"></path>
+            <path d="M12 15V7"></path>
+            <path d="M17 15v-6"></path>
+          </svg>
+        </span>
+        <span>Balans Plus</span>
+      </a>
+
+      <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Menyuni ochish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav" id="mainNav" aria-label="Asosiy navigatsiya">
+        <ul class="nav-links">
+          <li><a href="#xizmatlar">Xizmatlar</a></li>
+          <li><a href="#nega-biz">Nega biz</a></li>
+          <li><a href="#ariza">Ariza qoldirish</a></li>
+        </ul>
+        <a href="#ariza" class="btn btn-primary btn-sm">Bepul konsultatsiya</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Kichik biznes va YaTT uchun
+          </span>
+          <h1>Buxgalteriya hisobingiz <span>tartibli va ishonchli</span> qo'llarda</h1>
+          <p class="hero-desc">
+            «Balans Plus» kichik biznes egalari va yakka tartibdagi tadbirkorlarga hisob-kitob hamda soliq hisobotlarini tushunarli va o'z vaqtida yuritishda yordam beradi.
+          </p>
+          <div class="hero-actions">
+            <a href="#ariza" class="btn btn-primary">Bepul konsultatsiya</a>
+            <a href="#xizmatlar" class="btn btn-outline-light">Xizmatlar bilan tanishish</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Qisqa afzalliklar">
+          <div class="hero-card-title">Bepul konsultatsiyada nimalarni muhokama qilamiz?</div>
+          <ul class="hero-checklist">
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>Faoliyat turingizga mos hisob yuritish tartibi</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>YaTT va kichik biznes uchun soliq majburiyatlari</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>Hujjatlar aylanishi va hisobot muddatlari bo'yicha tavsiyalar</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="xizmatlar">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Xizmatlar</span>
+          <h2>Biznesingiz uchun asosiy buxgalteriya xizmatlari</h2>
+          <p>Siz asosiy ishingizga e'tibor qaratishingiz uchun kundalik hisob va hisobot jarayonlarini tartibga keltiramiz.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+            </div>
+            <h3>Buxgalteriya hisobini yuritish</h3>
+            <p>Kirim-chiqim hujjatlarini tartibga solish, bank operatsiyalari va hisob-kitoblarni tizimli ravishda olib borish.</p>
+            <button type="button" class="service-link" data-service="Buxgalteriya hisobini yuritish">
+              <span>Konsultatsiya olish</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="m9 16 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Soliq hisobotlarini tayyorlash</h3>
+            <p>Amaldagi talablar asosida soliq hisobotlarini shakllantirish, tekshirish va belgilangan muddatlarda topshirishga tayyorlash.</p>
+            <button type="button" class="service-link" data-service="Soliq hisobotlarini tayyorlash">
+              <span>Konsultatsiya olish</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Kadrlar va ish haqi hisobi</h3>
+            <p>Xodimlarni rasmiylashtirish bilan bog'liq hujjatlar, ish haqi va tegishli ajratmalarni aniq hisoblab borish.</p>
+            <button type="button" class="service-link" data-service="Kadrlar va ish haqi hisobi">
+              <span>Konsultatsiya olish</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why us -->
+    <section class="section section-alt" id="nega-biz">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Nega biz</span>
+          <h2>Hamkorlikda muhim bo'lgan jihatlar</h2>
+          <p>Murakkab buxgalteriya atamalarini oddiy tilda tushuntirib, biznesingiz ehtiyojiga mos yechim taklif qilamiz.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-num" aria-hidden="true">01</div>
+            <div>
+              <h3>Kichik biznes va YaTTga mos yondashuv</h3>
+              <p>Har bir mijozning faoliyat turi va ish hajmini hisobga olgan holda zarur xizmatlar tartibi belgilanadi.</p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-num" aria-hidden="true">02</div>
+            <div>
+              <h3>Muddatlarga qat'iy rioya</h3>
+              <p>Hisobotlar va hujjatlar oldindan rejalashtiriladi, bu esa kechikishlar xavfini kamaytirishga yordam beradi.</p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-num" aria-hidden="true">03</div>
+            <div>
+              <h3>Tushunarli va ochiq muloqot</h3>
+              <p>Moliyaviy ko'rsatkichlar va soliq savollari yuzasidan aniq hamda tushunarli tushuntirishlar beriladi.</p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-num" aria-hidden="true">04</div>
+            <div>
+              <h3>Doimiy maslahat va qo'llab-quvvatlash</h3>
+              <p>Kundalik savollar va yangi vaziyatlarda tezda yo'nalish olish uchun maslahat bilan yordam beramiz.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request form -->
+    <section class="section" id="ariza">
+      <div class="container form-layout">
+        <div class="form-info">
+          <span class="section-tag">Bepul konsultatsiya</span>
+          <h2>Ariza qoldiring</h2>
+          <p>Qisqa ma'lumot qoldiring — sizga qanday xizmat turi mos kelishini aniqlashda yordam beramiz.</p>
+
+          <ul class="steps-list">
+            <li>
+              <span class="step-badge" aria-hidden="true">1</span>
+              <span>Ismingiz, telefon raqamingiz va kerakli xizmat turini tanlang.</span>
+            </li>
+            <li>
+              <span class="step-badge" aria-hidden="true">2</span>
+              <span>Agar qo'shimcha savolingiz bo'lsa, izoh maydonida qisqacha yozib qoldiring.</span>
+            </li>
+            <li>
+              <span class="step-badge" aria-hidden="true">3</span>
+              <span>«Ariza qoldirish» tugmasini bosib, ma'lumotlaringizni tekshiring.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form id="consultForm" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label for="fullName">Ismingiz <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Masalan: Aziz" autocomplete="name" maxlength="100" required>
+              <div class="field-error" id="fullNameError">Iltimos, ismingizni kiriting.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Telefon raqami <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="+998 XX XXX XX XX" autocomplete="tel" maxlength="30" required>
+              <div class="field-error" id="phoneError">Iltimos, to'g'ri telefon raqamini kiriting.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="serviceType">Xizmat turi <span class="req">*</span></label>
+              <select id="serviceType" name="serviceType" class="form-control" required>
+                <option value="">Xizmat turini tanlang</option>
+                <option value="Buxgalteriya hisobini yuritish">Buxgalteriya hisobini yuritish</option>
+                <option value="Soliq hisobotlarini tayyorlash">Soliq hisobotlarini tayyorlash</option>
+                <option value="Kadrlar va ish haqi hisobi">Kadrlar va ish haqi hisobi</option>
+                <option value="Boshqa / Maslahat kerak">Boshqa / Maslahat kerak</option>
+              </select>
+              <div class="field-error" id="serviceTypeError">Iltimos, xizmat turini tanlang.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="comment">Izoh (ixtiyoriy)</label>
+              <textarea id="comment" name="comment" class="form-control" maxlength="1000" placeholder="Faoliyatingiz yoki savolingiz haqida qisqacha yozishingiz mumkin"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit" id="submitBtn">Ariza qoldirish</button>
+            <p class="form-note">Arizangiz bepul konsultatsiya uchun qabul qilinadi.</p>
+
+            <div class="form-alert-error" id="formError" role="alert" aria-live="polite"></div>
+
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <strong>Rahmat! Arizangiz yuborildi.</strong>
+              <p id="formSuccessText"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19h16"></path>
+                <path d="M7 15v-4"></path>
+                <path d="M12 15V7"></path>
+                <path d="M17 15v-6"></path>
+              </svg>
+            </span>
+            <span>Balans Plus</span>
+          </a>
+          <p class="footer-desc">Kichik biznes va YaTT uchun buxgalteriya xizmati.</p>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#xizmatlar">Xizmatlar</a></li>
+          <li><a href="#nega-biz">Nega biz</a></li>
+          <li><a href="#ariza">Bepul konsultatsiya</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Balans Plus.</span>
+        <span>Demo landing page</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const menuToggle = document.getElementById("menuToggle");
+      const mainNav = document.getElementById("mainNav");
+      const serviceSelect = document.getElementById("serviceType");
+      const serviceButtons = document.querySelectorAll("[data-service]");
+      const form = document.getElementById("consultForm");
+      const fullNameInput = document.getElementById("fullName");
+      const phoneInput = document.getElementById("phone");
+      const commentInput = document.getElementById("comment");
+      const websiteInput = document.getElementById("website");
+      const submitBtn = document.getElementById("submitBtn");
+      const formError = document.getElementById("formError");
+      const formSuccess = document.getElementById("formSuccess");
+      const formSuccessText = document.getElementById("formSuccessText");
+
+      // Mobile menu toggle
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = mainNav.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        mainNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mainNav.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Preselect service and scroll to form
+      serviceButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const selectedService = btn.getAttribute("data-service");
+          if (serviceSelect && selectedService) {
+            serviceSelect.value = selectedService;
+            clearError(serviceSelect, "serviceTypeError");
+          }
+          const formSection = document.getElementById("ariza");
+          if (formSection) {
+            formSection.scrollIntoView({ behavior: "smooth" });
+          }
+          setTimeout(function () {
+            fullNameInput.focus({ preventScroll: true });
+          }, 450);
+        });
+      });
+
+      function showError(input, errorId) {
+        input.classList.add("is-invalid");
+        const errorEl = document.getElementById(errorId);
+        if (errorEl) errorEl.classList.add("visible");
+      }
+
+      function clearError(input, errorId) {
+        input.classList.remove("is-invalid");
+        const errorEl = document.getElementById(errorId);
+        if (errorEl) errorEl.classList.remove("visible");
+      }
+
+      fullNameInput.addEventListener("input", function () {
+        clearError(fullNameInput, "fullNameError");
+      });
+
+      phoneInput.addEventListener("input", function () {
+        clearError(phoneInput, "phoneError");
+      });
+
+      serviceSelect.addEventListener("change", function () {
+        clearError(serviceSelect, "serviceTypeError");
+      });
+
+      // Form handling — sends request to /api/ariza
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        formSuccess.classList.remove("visible");
+        formError.classList.remove("visible");
+        formError.textContent = "";
+
+        const nameVal = fullNameInput.value.trim();
+        const phoneVal = phoneInput.value.trim();
+        const digitsOnly = phoneVal.replace(/\D/g, "");
+        const phoneAllowedChars = /^[+\d\s\-()]+$/.test(phoneVal);
+        const serviceVal = serviceSelect.value;
+        const commentVal = commentInput.value.trim();
+        const websiteVal = websiteInput ? websiteInput.value.trim() : "";
+
+        let isValid = true;
+
+        if (nameVal.length < 2 || nameVal.length > 100) {
+          showError(fullNameInput, "fullNameError");
+          isValid = false;
+        } else {
+          clearError(fullNameInput, "fullNameError");
+        }
+
+        if (!phoneAllowedChars || digitsOnly.length < 9 || digitsOnly.length > 15 || phoneVal.length > 30) {
+          showError(phoneInput, "phoneError");
+          isValid = false;
+        } else {
+          clearError(phoneInput, "phoneError");
+        }
+
+        if (!serviceVal) {
+          showError(serviceSelect, "serviceTypeError");
+          isValid = false;
+        } else {
+          clearError(serviceSelect, "serviceTypeError");
+        }
+
+        if (!isValid) {
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Yuborilmoqda...";
+
+        try {
+          const response = await fetch("/api/ariza", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fullName: nameVal,
+              phone: phoneVal,
+              serviceType: serviceVal,
+              comment: commentVal,
+              website: websiteVal,
+            }),
+          });
+
+          const result = await response.json().catch(function () {
+            return {};
+          });
+
+          if (!response.ok || !result.ok) {
+            formError.textContent =
+              result.error || "Arizani yuborishda xatolik yuz berdi. Keyinroq urinib ko'ring.";
+            formError.classList.add("visible");
+            return;
+          }
+
+          formSuccessText.textContent =
+            nameVal +
+            ", «" +
+            serviceVal +
+            "» bo'yicha arizangiz qabul qilindi.";
+          formSuccess.classList.add("visible");
+          form.reset();
+        } catch (err) {
+          formError.textContent =
+            "Server bilan bog'lanishda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.";
+          formError.classList.add("visible");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Ariza qoldirish";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
