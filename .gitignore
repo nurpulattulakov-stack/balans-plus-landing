@@ -8,6 +8,10 @@ node_modules/
 dist/
 build/
 
+# Ma'lumotlar bazasi
+arizalar.db
+arizalar.db-*
+
 # Tizim va muharrir fayllari
 .DS_Store
 Thumbs.db

@@ -1,3 +1,5 @@
+import { arizaSaqlash } from "../db.js";
+
 const MAX_BODY_BYTES = 16 * 1024;
 const LIMITS = {
   fullName: 100,
@@ -167,19 +169,32 @@ export default async function handler(req, res) {
     });
   }
 
+  let arizaId;
+  try {
+    arizaId = arizaSaqlash({
+      ism: fullName,
+      telefon: phone,
+      xizmat: serviceType,
+      izoh: comment,
+    });
+  } catch (err) {
+    console.error("Bazaga saqlashda xatolik:", err);
+    return sendJson(res, 500, {
+      ok: false,
+      error: "Arizani saqlashda xatolik yuz berdi. Iltimos, keyinroq urinib ko'ring.",
+    });
+  }
+
   const botToken = process.env.BOT_TOKEN;
   const chatId = process.env.CHAT_ID;
 
   if (!botToken || !chatId) {
-    console.error("BOT_TOKEN yoki CHAT_ID muhit o'zgaruvchilari topilmadi.");
-    return sendJson(res, 500, {
-      ok: false,
-      error: "Server sozlanmagan. Iltimos, keyinroq urinib ko'ring.",
-    });
+    console.error("BOT_TOKEN yoki CHAT_ID muhit o'zgaruvchilari topilmadi. Ariza #" + arizaId + " faqat bazaga saqlandi.");
+    return sendJson(res, 200, { ok: true, id: arizaId });
   }
 
   const lines = [
-    "Yangi ariza",
+    `Yangi ariza #${arizaId}`,
     "",
     `Ism: ${fullName}`,
     `Telefon: ${phone}`,
@@ -200,19 +215,11 @@ export default async function handler(req, res) {
     });
 
     if (!tgResponse.ok) {
-      console.error("Telegram API xatoligi:", tgResponse.status);
-      return sendJson(res, 502, {
-        ok: false,
-        error: "Arizani yuborishda xatolik yuz berdi. Keyinroq urinib ko'ring.",
-      });
+      console.error("Telegram API xatoligi:", tgResponse.status, "Ariza #" + arizaId + " bazada saqlandi.");
     }
-
-    return sendJson(res, 200, { ok: true });
   } catch (err) {
-    console.error("Telegram ulanish xatoligi:", err.message);
-    return sendJson(res, 502, {
-      ok: false,
-      error: "Arizani yuborishda tarmoq xatoligi yuz berdi.",
-    });
+    console.error("Telegram ulanish xatoligi:", err.message, "Ariza #" + arizaId + " bazada saqlandi.");
   }
+
+  return sendJson(res, 200, { ok: true, id: arizaId });
 }

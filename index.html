@@ -193,14 +193,11 @@
       width: 42px;
       height: 42px;
       color: #ffffff;
+      font-size: 1.35rem;
+      line-height: 1;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-    }
-
-    .menu-toggle svg {
-      width: 22px;
-      height: 22px;
     }
 
     /* Hero */
@@ -329,6 +326,7 @@
     /* Sections */
     .section {
       padding: 84px 0;
+      scroll-margin-top: 72px;
     }
 
     .section-alt {
@@ -731,7 +729,7 @@
       }
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 700px) {
       .menu-toggle {
         display: inline-flex;
       }
@@ -794,11 +792,7 @@
       </a>
 
       <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Menyuni ochish">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
+        <span aria-hidden="true">☰</span>
       </button>
 
       <nav class="nav" id="mainNav" aria-label="Asosiy navigatsiya">
@@ -1069,11 +1063,12 @@
           <p class="footer-desc">Kichik biznes va YaTT uchun buxgalteriya xizmati.</p>
         </div>
 
-        <ul class="footer-links">
-          <li><a href="#xizmatlar">Xizmatlar</a></li>
-          <li><a href="#nega-biz">Nega biz</a></li>
-          <li><a href="#ariza">Bepul konsultatsiya</a></li>
-        </ul>
+        <nav aria-label="Pastki menyu">
+          <ul class="footer-links">
+            <li><a href="#xizmatlar">Xizmatlar</a></li>
+            <li><a href="#ariza">Ariza</a></li>
+          </ul>
+        </nav>
       </div>
 
       <div class="footer-bottom">
@@ -1111,6 +1106,13 @@
             mainNav.classList.remove("open");
             menuToggle.setAttribute("aria-expanded", "false");
           });
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && mainNav.classList.contains("open")) {
+            mainNav.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          }
         });
       }
 
